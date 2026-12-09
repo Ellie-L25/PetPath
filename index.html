@@ -1,67 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PetPath | Dog Training Made Simple</title>
+<title>PetPath | Small Steps. Happy Paws.</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-<h2> PetPath</h2>
+<div class="logo">🐾 PetPath</div>
+
 <nav>
 <a href="#home">Home</a>
 <a href="#lessons">Training Lessons</a>
-<a href="#mydog">My Dog</a>
+<a href="#my-dog">My Dog</a>
 <a href="#progress">Progress</a>
 </nav>
 </header>
 
-<section class="hero" id="home">
-<p class="tagline">A happier journey starts here</p>
-<h1>Small Steps. Happy Paws.</h1>
+<main>
+<section id="home" class="hero">
+<div class="hero-content">
+<p class="eyebrow">YOUR DOG TRAINING JOURNEY STARTS HERE</p>
+<h1>Small Steps.<br>Happy Paws.</h1>
 <p>
-Simple training guidance to help you
-and your dog learn together.
+Building good habits starts with simple steps.
+Explore beginner-friendly lessons and track your
+dog's training progress along the way.
 </p>
-<a href="#lessons" class="button">Explore Lessons</a>
-</section>
-
-<section id="lessons">
-<h2>Start Training Today</h2>
-<p>Learn basic skills one step at a time.</p>
-
-<div class="cards">
-<div class="card">
-<h3>🐶 Sit</h3>
-<p>Teach your dog a basic command.</p>
-</div>
-<div class="card">
-<h3>🦴 Stay</h3>
-<p>Practice patience and control.</p>
-</div>
-<div class="card">
-<h3>🐾 Come</h3>
-<p>Help your dog learn to come when called.</p>
-</div>
+<a href="#lessons" class="primary-button">
+Explore Lessons
+</a>
 </div>
 </section>
 
-<section id="mydog">
+<section id="lessons" class="section">
+<div class="section-heading">
+<p class="eyebrow">LEARN TOGETHER</p>
+<h2>Training Lessons</h2>
+<p>Start with the basics and celebrate every little win.</p>
+</div>
+
+<div class="lesson-grid">
+<article class="lesson-card">
+<div class="lesson-icon">🐶</div>
+<h3>Sit</h3>
+<p>Teach your dog to sit calmly when asked.</p>
+<button onclick="showLesson('sit')">View Lesson</button>
+</article>
+
+<article class="lesson-card">
+<div class="lesson-icon">🐾</div>
+<h3>Stay</h3>
+<p>Help your dog practice patience and self-control.</p>
+<button onclick="showLesson('stay')">View Lesson</button>
+</article>
+
+<article class="lesson-card">
+<div class="lesson-icon">🦴</div>
+<h3>Come</h3>
+<p>Encourage your dog to come when called.</p>
+<button onclick="showLesson('come')">View Lesson</button>
+</article>
+
+<article class="lesson-card">
+<div class="lesson-icon">🦮</div>
+<h3>Leash Walking</h3>
+<p>Practice walking together without pulling.</p>
+<button onclick="showLesson('leash')">View Lesson</button>
+</article>
+</div>
+
+<div id="lesson-details" class="lesson-details" hidden>
+<h3 id="lesson-title"></h3>
+<p id="lesson-description"></p>
+<ol id="lesson-steps"></ol>
+<button id="complete-lesson" onclick="completeLesson()">
+Mark as Complete
+</button>
+<button class="secondary-button" onclick="closeLesson()">
+Close
+</button>
+</div>
+</section>
+
+<section id="my-dog" class="section profile-section">
+<div class="section-heading">
+<p class="eyebrow">MEET YOUR BEST FRIEND</p>
 <h2>My Dog</h2>
-<p>Your dog's training journey starts here.</p>
+<p>Add your dog's information to personalize your journey.</p>
+</div>
+
+<form id="dog-form" class="dog-form">
+<label for="dog-name">Dog's Name</label>
+<input type="text" id="dog-name" placeholder="Enter your dog's name" required>
+
+<label for="dog-breed">Breed</label>
+<input type="text" id="dog-breed" placeholder="Enter breed">
+
+<label for="dog-age">Age</label>
+<input type="text" id="dog-age" placeholder="Example: 6 months">
+
+<button type="submit">Save Dog Profile</button>
+</form>
+
+<div id="dog-profile" class="dog-profile" aria-live="polite">
+<p>Your dog's profile will appear here after you save it.</p>
+</div>
 </section>
 
-<section id="progress">
-<h2>My Progress</h2>
-<p>Keep track of your dog's training milestones.</p>
+<section id="progress" class="section">
+<div class="section-heading">
+<p class="eyebrow">EVERY STEP COUNTS</p>
+<h2>Training Progress</h2>
+<p>Celebrate your dog's progress one lesson at a time.</p>
+</div>
+
+<div class="progress-card">
+<h3>Your Progress</h3>
+<p id="progress-count">0 of 4 lessons completed</p>
+
+<div class="progress-bar">
+<div id="progress-fill" class="progress-fill"></div>
+</div>
+
+<p id="progress-message">
+Your training journey starts here!
+</p>
+</div>
 </section>
+</main>
 
 <footer>
-<p> PetPath | Helping dogs and owners grow together.</p>
+<p>🐾 PetPath | Small Steps. Happy Paws.</p>
+<p>Helping dogs and their owners learn together.</p>
 </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
