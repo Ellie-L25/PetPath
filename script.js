@@ -1,3 +1,5 @@
+console.log("Script loaded successfully.");
+
 // Training lesson information
 const lessons = {
 sit: {
