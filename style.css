@@ -393,7 +393,7 @@ position: fixed;
 inset: 0;
 z-index: 200;
 background: rgba(30, 40, 30, 0.65);
-padding: 20px;
+padding: 16px;
 overflow-y: auto;
 align-items: center;
 justify-content: center;
@@ -406,9 +406,11 @@ display: flex;
 .modal-content {
 position: relative;
 width: 100%;
-max-width: 550px;
+max-width: 520px;
+max-height: calc(100vh - 32px);
+overflow-y: auto;
 background: var(--cream);
-padding: 40px;
+padding: 28px 32px;
 border-radius: 20px;
 box-shadow: var(--shadow);
 }
@@ -416,12 +418,14 @@ box-shadow: var(--shadow);
 .modal-content h2 {
 color: var(--dark-sage);
 font-family: Georgia, serif;
-font-size: 2rem;
-margin-bottom: 15px;
+font-size: 1.7rem;
+line-height: 1.2;
+margin-bottom: 10px;
+padding-right: 20px;
 }
 
 .modal-content h3 {
-margin: 20px 0 10px;
+margin: 14px 0 8px;
 color: var(--dark-sage);
 }
 
@@ -430,22 +434,23 @@ padding-left: 22px;
 }
 
 .modal-content li {
-padding: 5px 0;
+padding: 3px 0;
+line-height: 1.45;
 }
 
 .close-modal {
 position: absolute;
-right: 20px;
-top: 12px;
+right: 16px;
+top: 8px;
 border: none;
 background: none;
-font-size: 2rem;
+font-size: 1.8rem;
 color: var(--dark-sage);
 }
 
 .tip-box {
-margin: 22px 0;
-padding: 15px;
+margin: 14px 0;
+padding: 12px;
 border-radius: 12px;
 background: var(--light-sage);
 color: var(--dark-sage);
@@ -453,7 +458,26 @@ color: var(--dark-sage);
 
 #complete-lesson {
 width: 100%;
+margin-top: 5px;
 }
+
+@media (max-width: 650px) {
+.modal-content {
+padding: 24px 20px;
+}
+}
+
+@media (max-height: 650px) {
+.lesson-modal {
+align-items: flex-start;
+}
+
+.modal-content {
+margin: auto 0;
+}
+}
+
+
 
 /* Footer */
 
