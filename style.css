@@ -41,7 +41,9 @@ button {
 cursor: pointer;
 }
 
-/* Navigation */
+/* ==========================================
+NAVIGATION
+========================================== */
 
 .site-header {
 background: var(--white);
@@ -84,7 +86,9 @@ nav a:hover {
 color: var(--sage);
 }
 
-/* Homepage hero */
+/* ==========================================
+HOMEPAGE HERO
+========================================== */
 
 .hero {
 max-width: 1150px;
@@ -137,7 +141,9 @@ box-shadow: var(--shadow);
 font-size: 0;
 }
 
-/* Buttons */
+/* ==========================================
+BUTTONS
+========================================== */
 
 .primary-button,
 .secondary-button {
@@ -168,7 +174,9 @@ color: var(--dark-sage);
 background: #d7e2d3;
 }
 
-/* Welcome section */
+/* ==========================================
+WELCOME SECTION
+========================================== */
 
 .welcome-section {
 max-width: 760px;
@@ -191,7 +199,9 @@ color: var(--muted);
 font-size: 1.05rem;
 }
 
-/* Training lessons */
+/* ==========================================
+TRAINING LESSONS
+========================================== */
 
 .lessons-section,
 .dog-section,
@@ -272,7 +282,9 @@ font-size: 0.93rem;
 margin-bottom: 20px;
 }
 
-/* Dog profile */
+/* ==========================================
+DOG PROFILE
+========================================== */
 
 .dog-section {
 background: var(--cream);
@@ -318,7 +330,9 @@ color: var(--dark-sage);
 margin-top: 12px;
 }
 
-/* Progress tracker */
+/* ==========================================
+PROGRESS TRACKER
+========================================== */
 
 .progress-section {
 background: var(--light-sage);
@@ -385,7 +399,9 @@ color: var(--muted);
 text-decoration: underline;
 }
 
-/* Lesson pop-up */
+/* ==========================================
+COMPACT TRAINING LESSON POP-UP
+========================================== */
 
 .lesson-modal {
 display: none;
@@ -393,7 +409,7 @@ position: fixed;
 inset: 0;
 z-index: 200;
 background: rgba(30, 40, 30, 0.65);
-padding: 16px;
+padding: 15px;
 overflow-y: auto;
 align-items: center;
 justify-content: center;
@@ -406,80 +422,81 @@ display: flex;
 .modal-content {
 position: relative;
 width: 100%;
-max-width: 520px;
-max-height: calc(100vh - 32px);
+max-width: 400px;
+max-height: calc(100vh - 50px);
+margin: auto;
+padding: 18px 22px;
 overflow-y: auto;
 background: var(--cream);
-padding: 28px 32px;
-border-radius: 20px;
+border-radius: 16px;
 box-shadow: var(--shadow);
+}
+
+.modal-content .eyebrow {
+font-size: 0.68rem;
+margin-bottom: 5px;
 }
 
 .modal-content h2 {
 color: var(--dark-sage);
 font-family: Georgia, serif;
-font-size: 1.7rem;
+font-size: 1.35rem;
 line-height: 1.2;
-margin-bottom: 10px;
+margin-bottom: 8px;
 padding-right: 20px;
 }
 
+.modal-content > p {
+font-size: 0.85rem;
+line-height: 1.4;
+}
+
 .modal-content h3 {
-margin: 14px 0 8px;
+font-size: 0.95rem;
+margin: 10px 0 5px;
 color: var(--dark-sage);
 }
 
 .modal-content ol {
-padding-left: 22px;
+padding-left: 20px;
 }
 
 .modal-content li {
-padding: 3px 0;
-line-height: 1.45;
+font-size: 0.82rem;
+line-height: 1.3;
+padding: 2px 0;
 }
 
 .close-modal {
 position: absolute;
-right: 16px;
-top: 8px;
+right: 12px;
+top: 5px;
 border: none;
 background: none;
-font-size: 1.8rem;
+font-size: 1.5rem;
 color: var(--dark-sage);
 }
 
-.tip-box {
-margin: 14px 0;
-padding: 12px;
+.modal-content .tip-box {
+font-size: 0.8rem;
+line-height: 1.4;
+margin: 10px 0;
+padding: 9px;
 border-radius: 12px;
 background: var(--light-sage);
 color: var(--dark-sage);
 }
 
-#complete-lesson {
+.modal-content #complete-lesson {
 width: 100%;
+padding: 10px;
+font-size: 0.85rem;
 margin-top: 5px;
 }
 
-@media (max-width: 650px) {
-.modal-content {
-padding: 24px 20px;
-}
-}
-
-@media (max-height: 650px) {
-.lesson-modal {
-align-items: flex-start;
-}
-
-.modal-content {
-margin: auto 0;
-}
-}
-
-
-
-/* Footer */
+/* ==========================================
+FOOTER
+========================================== */
 
 .site-footer {
 text-align: center;
@@ -493,71 +510,101 @@ font-size: 0.9rem;
 opacity: 0.85;
 }
 
-/* Compact training lesson pop-up */
+/* ==========================================
+TABLET RESPONSIVENESS
+========================================== */
 
-.lesson-modal {
-padding: 12px;
+@media (max-width: 900px) {
+.lesson-grid {
+grid-template-columns: repeat(2, 1fr);
 }
 
-.modal-content {
-width: 100%;
-max-width: 440px;
-max-height: 75vh;
-padding: 20px 24px;
-overflow-y: auto;
-border-radius: 16px;
+.hero {
+margin: 20px;
+padding: 40px;
+}
 }
 
-.modal-content .eyebrow {
-font-size: 0.68rem;
-margin-bottom: 5px;
+/* ==========================================
+MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+.nav-container {
+flex-direction: column;
+padding: 15px;
 }
 
-.modal-content h2 {
-font-size: 1.45rem;
-margin-bottom: 8px;
+nav {
+flex-wrap: wrap;
+justify-content: center;
+gap: 12px 18px;
 }
 
-.modal-content > p {
-font-size: 0.88rem;
-line-height: 1.4;
-}
-
-.modal-content h3 {
-font-size: 1rem;
-margin: 10px 0 5px;
-}
-
-.modal-content ol {
-padding-left: 20px;
-}
-
-.modal-content li {
+nav a {
 font-size: 0.85rem;
-line-height: 1.35;
-padding: 2px 0;
 }
 
-.modal-content .tip-box {
-font-size: 0.82rem;
-padding: 9px 12px;
-margin: 10px 0;
+.hero {
+grid-template-columns: 1fr;
+padding: 30px 22px;
 }
 
-.modal-content .primary-button {
-padding: 10px 18px;
-font-size: 0.88rem;
+.hero-image {
+min-height: 240px;
 }
 
-.close-modal {
-font-size: 1.5rem;
-right: 12px;
-top: 5px;
+.hero h1 {
+font-size: 2.8rem;
 }
 
-@media (max-height: 700px) {
+.welcome-section {
+margin: 60px auto;
+}
+
+.welcome-section h2,
+.section-heading h2 {
+font-size: 1.8rem;
+}
+
+.lesson-grid {
+grid-template-columns: 1fr;
+}
+
+.lesson-card {
+padding: 18px;
+}
+
+.lesson-icon {
+height: 210px;
+}
+
+.dog-form,
+.progress-card {
+padding: 25px;
+}
+
+.progress-top {
+flex-direction: column;
+}
+
 .modal-content {
-max-height: 85vh;
-padding: 15px 20px;
+padding: 18px 20px;
+}
+}
+
+/* ==========================================
+SHORT BROWSER WINDOWS
+========================================== */
+
+@media (max-height: 650px) {
+.lesson-modal {
+align-items: flex-start;
+}
+
+.modal-content {
+max-height: calc(100vh - 30px);
+margin: auto;
+padding: 14px 18px;
 }
 }
