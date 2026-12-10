@@ -1,150 +1,169 @@
-console.log("Script loaded successfully.");
-
-// Training lesson information
 const lessons = {
 sit: {
-title: "How to Teach Sit",
-description: "Help your dog learn to sit using positive reinforcement and patience.",
+title: "Teach Your Dog to Sit",
+intro: "Sit is a great first command. It helps your dog learn focus and patience.",
 steps: [
 "Hold a small treat close to your dog's nose.",
-"Slowly move the treat above your dog's head.",
-"As your dog sits, say 'Sit' and give the treat.",
-"Repeat the exercise in short practice sessions."
-]
+"Slowly move the treat upward and slightly backward.",
+"As your dog's head follows the treat, their bottom should naturally lower.",
+"Once your dog sits, say 'Sit' and reward them.",
+"Repeat for a few minutes and practice regularly."
+],
+tip: "Keep training sessions short and positive. Always reward progress!"
 },
 
 stay: {
-title: "How to Teach Stay",
-description: "Teach your dog to remain in one place until you give another command.",
+title: "Teach Your Dog to Stay",
+intro: "Stay teaches your dog to remain in one place until you give another command.",
 steps: [
 "Ask your dog to sit.",
-"Hold your hand up and say 'Stay'.",
+"Hold your hand up with your palm facing your dog.",
+"Say 'Stay' in a calm, clear voice.",
 "Take one small step backward.",
 "If your dog stays, return and reward them.",
 "Gradually increase the distance and time."
-]
+],
+tip: "Start with just a few seconds. Be patient and build up slowly."
 },
 
 come: {
-title: "How to Teach Come",
-description: "Help your dog learn to come to you when called.",
+title: "Teach Your Dog to Come",
+intro: "Come is an important command that helps your dog return to you when called.",
 steps: [
-"Start in a quiet, distraction-free area.",
-"Say your dog's name followed by 'Come'.",
-"Encourage your dog to walk toward you.",
-"Reward your dog when they reach you.",
-"Practice regularly using a happy, encouraging voice."
-]
+"Start in a quiet, safe area.",
+"Get down to your dog's level.",
+"Say your dog's name followed by 'Come!' in a happy voice.",
+"Encourage your dog toward you with an inviting gesture.",
+"When your dog reaches you, reward them with praise or a treat.",
+"Practice from gradually greater distances."
+],
+tip: "Make coming to you a positive experience. Never punish your dog for returning."
 },
 
 leash: {
-title: "How to Teach Leash Walking",
-description: "Practice walking together calmly while keeping the leash loose.",
+title: "Leash Walking Basics",
+intro: "Help your dog become comfortable walking beside you without pulling.",
 steps: [
-"Attach a comfortable leash to your dog's collar or harness.",
-"Start walking in a quiet area.",
+"Let your dog become familiar with their leash and harness.",
+"Start practicing indoors or in a quiet area.",
+"Hold the leash comfortably without pulling.",
 "Reward your dog when they walk beside you.",
 "If your dog pulls, pause and wait for the leash to loosen.",
-"Continue practicing with patience."
-]
+"Continue practicing with short, positive walks."
+],
+tip: "Consistency is key. Reward calm walking and take breaks when needed."
 }
 };
 
-// Track completed lessons
-let completedLessons = JSON.parse(
-localStorage.getItem("petPathCompletedLessons") || "[]"
-);
-
 let currentLesson = null;
 
-// Display a selected training lesson
-function showLesson(lessonName) {
-const lesson = lessons[lessonName];
+// Open a training lesson
+function showLesson(lessonId) {
+const lesson = lessons[lessonId];
 
 if (!lesson) return;
 
-currentLesson = lessonName;
+currentLesson = lessonId;
 
-document.getElementById("lesson-title").textContent = lesson.title;
-document.getElementById("lesson-description").textContent = lesson.description;
+document.getElementById("modal-title").textContent = lesson.title;
+document.getElementById("modal-intro").textContent = lesson.intro;
+document.getElementById("modal-tip").textContent = "Training Tip: " + lesson.tip;
 
-const stepsList = document.getElementById("lesson-steps");
+const stepsList = document.getElementById("modal-steps");
 stepsList.innerHTML = "";
 
 lesson.steps.forEach(function(step) {
-const item = document.createElement("li");
-item.textContent = step;
-stepsList.appendChild(item);
+const listItem = document.createElement("li");
+listItem.textContent = step;
+stepsList.appendChild(listItem);
 });
 
 const completeButton = document.getElementById("complete-lesson");
+const completed = getCompletedLessons();
 
-if (completedLessons.includes(lessonName)) {
-completeButton.textContent = "Completed ✓";
-completeButton.disabled = true;
-} else {
-completeButton.textContent = "Mark as Complete";
-completeButton.disabled = false;
+completeButton.textContent = completed.includes(lessonId)
+? "Lesson Completed ✓"
+: "Mark Lesson Complete";
+
+document.getElementById("lesson-modal").classList.add("active");
+document.getElementById("lesson-modal").setAttribute("aria-hidden", "false");
 }
 
-document.getElementById("lesson-details").hidden = false;
-document.getElementById("lesson-details").scrollIntoView({
-behavior: "smooth",
-block: "center"
-});
-}
-
-// Close lesson details
+// Close lesson window
 function closeLesson() {
-document.getElementById("lesson-details").hidden = true;
+document.getElementById("lesson-modal").classList.remove("active");
+document.getElementById("lesson-modal").setAttribute("aria-hidden", "true");
 currentLesson = null;
 }
 
-// Mark a lesson as completed
-function completeLesson() {
-if (!currentLesson || completedLessons.includes(currentLesson)) {
-return;
+// Get completed lessons from browser storage
+function getCompletedLessons() {
+try {
+return JSON.parse(localStorage.getItem("petpathCompletedLessons")) || [];
+} catch (error) {
+return [];
+}
 }
 
-completedLessons.push(currentLesson);
+// Mark current lesson complete
+function completeLesson() {
+if (!currentLesson) return;
 
-localStorage.setItem(
-"petPathCompletedLessons",
-JSON.stringify(completedLessons)
-);
+const completed = getCompletedLessons();
+
+if (!completed.includes(currentLesson)) {
+completed.push(currentLesson);
+localStorage.setItem("petpathCompletedLessons", JSON.stringify(completed));
+}
 
 updateProgress();
 
-const completeButton = document.getElementById("complete-lesson");
-completeButton.textContent = "Completed ✓";
-completeButton.disabled = true;
+document.getElementById("complete-lesson").textContent = "Lesson Completed ✓";
 }
 
-// Update the progress tracker
+// Update progress tracker
 function updateProgress() {
-const totalLessons = Object.keys(lessons).length;
-const completedCount = completedLessons.length;
-const percentage = (completedCount / totalLessons) * 100;
+const completed = getCompletedLessons();
+const count = completed.length;
+const percentage = (count / 4) * 100;
 
-document.getElementById("progress-count").textContent =
-`${completedCount} of ${totalLessons} lessons completed`;
-
-document.getElementById("progress-fill").style.width =
-`${percentage}%`;
+document.getElementById("completed-count").textContent = count;
+document.getElementById("progress-fill").style.width = percentage + "%";
 
 const message = document.getElementById("progress-message");
 
-if (completedCount === 0) {
+if (count === 0) {
 message.textContent = "Your training journey starts here!";
-} else if (completedCount < totalLessons) {
-message.textContent = "Great job! Keep practicing with your dog.";
+} else if (count < 4) {
+message.textContent = "Great job! Keep practicing and learning together.";
 } else {
-message.textContent = "Amazing work! You've completed all the lessons! 🐾";
-}
+message.textContent = "Amazing work! You've completed all four beginner lessons!";
 }
 
-// Save the dog's profile
-document.getElementById("dog-form").addEventListener("submit", function(event) {
+const completedContainer = document.getElementById("completed-lessons");
+completedContainer.innerHTML = "";
+
+completed.forEach(function(lessonId) {
+if (lessons[lessonId]) {
+const item = document.createElement("p");
+item.textContent = "✓ " + lessons[lessonId].title;
+completedContainer.appendChild(item);
+}
+});
+}
+
+// Reset training progress
+function resetProgress() {
+const confirmed = confirm("Are you sure you want to reset your training progress?");
+
+if (!confirmed) return;
+
+localStorage.removeItem("petpathCompletedLessons");
+updateProgress();
+}
+
+// Save dog profile
+function saveDogProfile(event) {
 event.preventDefault();
 
 const dog = {
@@ -153,46 +172,51 @@ breed: document.getElementById("dog-breed").value.trim(),
 age: document.getElementById("dog-age").value.trim()
 };
 
-localStorage.setItem("petPathDogProfile", JSON.stringify(dog));
+if (!dog.name) return;
 
-displayDogProfile(dog);
-});
+localStorage.setItem("petpathDogProfile", JSON.stringify(dog));
 
-// Display the saved dog profile
-function displayDogProfile(dog) {
-const profile = document.getElementById("dog-profile");
-
-profile.innerHTML = "";
-
-const heading = document.createElement("h3");
-heading.textContent = `Meet ${dog.name}!`;
-
-const breed = document.createElement("p");
-breed.textContent = `Breed: ${dog.breed || "Not provided"}`;
-
-const age = document.createElement("p");
-age.textContent = `Age: ${dog.age || "Not provided"}`;
-
-profile.appendChild(heading);
-profile.appendChild(breed);
-profile.appendChild(age);
+document.getElementById("profile-message").textContent =
+"Your dog's profile has been saved!";
 }
 
-// Load saved information when the page opens
-function loadSavedInformation() {
-const savedDog = localStorage.getItem("petPathDogProfile");
+// Load saved dog profile
+function loadDogProfile() {
+try {
+const savedDog = JSON.parse(localStorage.getItem("petpathDogProfile"));
 
 if (savedDog) {
-const dog = JSON.parse(savedDog);
-
-document.getElementById("dog-name").value = dog.name;
-document.getElementById("dog-breed").value = dog.breed;
-document.getElementById("dog-age").value = dog.age;
-
-displayDogProfile(dog);
+document.getElementById("dog-name").value = savedDog.name || "";
+document.getElementById("dog-breed").value = savedDog.breed || "";
+document.getElementById("dog-age").value = savedDog.age || "";
+document.getElementById("profile-message").textContent =
+"Welcome back! Your dog's profile is saved.";
 }
+} catch (error) {
+console.log("No saved dog profile found.");
+}
+}
+
+// Set up website interactions
+document.addEventListener("DOMContentLoaded", function() {
+document.getElementById("complete-lesson").addEventListener("click", completeLesson);
+
+document.getElementById("reset-progress").addEventListener("click", resetProgress);
+
+document.getElementById("dog-form").addEventListener("submit", saveDogProfile);
+
+document.getElementById("lesson-modal").addEventListener("click", function(event) {
+if (event.target.id === "lesson-modal") {
+closeLesson();
+}
+});
+
+document.addEventListener("keydown", function(event) {
+if (event.key === "Escape") {
+closeLesson();
+}
+});
 
 updateProgress();
-}
-
-loadSavedInformation();
+loadDogProfile();
+});
